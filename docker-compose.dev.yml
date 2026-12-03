@@ -5,10 +5,28 @@ services:
     shm_size: 1gb
     stop_grace_period: 60s
     environment:
-      - PGDATA=/var/lib/postgresql
-      - POSTGRES_PASSWORD=the_password
+      - POSTGRES_PASSWORD=postgres
     volumes:
-      - /var/lib/postgresql
+      - ./db_data:/var/lib/postgresql
+    ports:
+      - 5432:5432
+  
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=the_password
+      - PGPASS_FILE=./pgpass
     
+    ports:
+      - 5050:80
+    depends_on:
+      - postgres
+    volumes:
+      - ./pgadmin-servers.json:/pgadmin4/servers.json
+      - ./pgpass:/pgpass
+    #   - ./pgadmin_data:/var/lib/pgadmin
+      #sudo chown -R 5050:0 <host_directory># ./pgadmin_data 
     
   
