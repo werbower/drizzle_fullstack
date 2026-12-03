@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:19
+    container_name: postgres
+    shm_size: 1gb
+    stop_grace_period: 60s
+    environment:
+      - PGDATA=/var/lib/postgresql
+      - POSTGRES_PASSWORD=the_password
+    volumes:
+      - /var/lib/postgresql
+    
+    
+  
